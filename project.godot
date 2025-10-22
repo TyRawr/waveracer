@@ -1,0 +1,28 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Waverunner"
+run/main_scene="uid://07t7pirsv63g"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+cameraman="*res://addons/sk_racing_cameras/src/cameraman.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/sk_racing_cameras/plugin.cfg", "res://addons/waterways/plugin.cfg", "res://addons/zylann.hterrain/plugin.cfg")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwixn2a0a5gcx"]
+
+[ext_resource type="Script" uid="uid://ou37rxnwrlq2" path="res://addons/waterways/buoyant_manager.gd" id="1_7jvro"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2k5su"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_7jvro"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2k5su"]
+
+[node name="Tube" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_2k5su")
+
+[node name="TubeMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("TorusMesh_7jvro")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.27, 0, 0, 0, 0.27, 0, 0, 0, 0.27, 0, 0, 0)
+shape = SubResource("CylinderShape3D_2k5su")
+
+[node name="Buoyant" type="Node3D" parent="."]
+script = ExtResource("1_7jvro")
+metadata/_custom_type_script = "uid://ou37rxnwrlq2"

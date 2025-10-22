@@ -1,0 +1,147 @@
+[gd_scene load_steps=14 format=3 uid="uid://1lqo1a6qdo06"]
+
+[ext_resource type="Script" uid="uid://d2gy7yi1iq0ga" path="res://addons/waterways/river_manager.gd" id="1_4hy44"]
+[ext_resource type="Script" uid="uid://b4063sjlbmpya" path="res://addons/waterways/water_system_manager.gd" id="1_ytr4m"]
+[ext_resource type="Texture2D" uid="uid://b85tlq8wcklbo" path="res://addons/waterways/textures/water1_normal_bump.png" id="2_ytr4m"]
+[ext_resource type="Shader" uid="uid://bhlfxt6r6pkdp" path="res://addons/waterways/shaders/river.gdshader" id="3_l48gv"]
+[ext_resource type="Texture2D" uid="uid://lx1nyoh45ge8" path="res://addons/waterways/textures/foam_noise.png" id="4_ecwwl"]
+[ext_resource type="Script" uid="uid://beaxltrd5xba5" path="res://addons/zylann.hterrain/hterrain.gd" id="6_kk3ma"]
+[ext_resource type="Resource" uid="uid://d041x7vva8o60" path="res://terrains/terrain1/data.hterrain" id="7_nrnbx"]
+[ext_resource type="Script" uid="uid://cm4ss8swar1fm" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="8_iqepy"]
+[ext_resource type="Texture2D" uid="uid://ckxksp5m0lcbb" path="res://terrains/Rock028/Rock028_1K-PNG/Rock028_1K-PNG_Color.png" id="9_iqepy"]
+[ext_resource type="Texture2D" uid="uid://by58isu5ptabg" path="res://terrains/Rock028/Rock028_1K-PNG/Rock028_1K-PNG_NormalDX.png" id="10_h1wq0"]
+
+[sub_resource type="Curve3D" id="Curve3D_l48gv"]
+bake_interval = 0.05
+_data = {
+"points": PackedVector3Array(0, 0, -0.25, 0, 0, 0.25, 0, 0, 0, 0, 0, -0.25, 0, 0, 0.25, -0.34335482, 0.2948386, 0.42447355, 0.008609522, 0.004154524, -0.15715326, -0.008609522, -0.004154524, 0.15715326, -0.32460868, 0.54280925, 0.89903545, -0.069248825, -0.124046825, -0.28755844, 0.069248825, 0.124046825, 0.28755844, -0.1429525, 0.85431993, 1.5481623, 0.047129095, 0.042294502, -0.20656788, -0.047129095, -0.042294502, 0.20656788, -0.04761338, 1.0389966, 2.0492692, 0.0136083895, 0.26625112, -0.30389088, -0.0136083895, -0.26625112, 0.30389088, -0.132738, 0.66783834, 2.7849524, -0.14556114, 0.0612254, -0.25466567, 0.14556114, -0.0612254, 0.25466567, -0.340124, 0.15137863, 3.9048932, 0.04605863, 0.008637724, -0.4464756, -0.04605863, -0.008637724, 0.4464756, -0.115217924, -0.11700153, 5.05819, 0.009982467, 0.022178024, -0.5730382, -0.009982467, -0.022178024, 0.5730382, -0.153869, -0.15835579, 6.2328024, -0.0019027453, 0.024860019, -0.57301193, 0.0019027453, -0.024860019, 0.57301193, -0.15514779, -0.20571363, 7.3503428, 0.027633935, 0.020619258, -0.92258525, -0.027633935, -0.020619258, 0.92258525, -0.20010002, -0.2495777, 9.101146, 0.05953974, 0.03820458, -1.8370986, -0.05953974, -0.03820458, 1.8370986, -0.26568353, -0.28819066, 11.040684, 0.0319058, 0.017585322, -0.91451335, -0.0319058, -0.017585322, 0.91451335, -0.33772218, -0.32994324, 13.155115, 0.06508689, 0.034692783, -1.8369802, -0.06508689, -0.034692783, 1.8369802, -0.39330673, -0.35853195, 14.698737),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 14
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecwwl"]
+render_priority = 0
+shader = ExtResource("3_l48gv")
+shader_parameter/normal_scale = -2.1749993433125
+shader_parameter/normal_bump_texture = ExtResource("2_ytr4m")
+shader_parameter/uv_scale = Vector3(1, 1, 1)
+shader_parameter/roughness = 0.2
+shader_parameter/edge_fade = 0.25
+shader_parameter/albedo_color = Projection(0, 0.8, 1, 0, 0.15, 0.2, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/albedo_depth = 10.0
+shader_parameter/albedo_depth_curve = 0.25
+shader_parameter/transparency_clarity = 10.0
+shader_parameter/transparency_depth_curve = 0.25
+shader_parameter/transparency_refraction = 0.05
+shader_parameter/flow_speed = 1.0
+shader_parameter/flow_base = 0.0
+shader_parameter/flow_steepness = 2.0
+shader_parameter/flow_distance = 1.0
+shader_parameter/flow_pressure = 1.0
+shader_parameter/flow_max = 4.0
+shader_parameter/foam_color = Color(0.9, 0.9, 0.9, 1)
+shader_parameter/foam_amount = 2.0
+shader_parameter/foam_steepness = 2.0
+shader_parameter/foam_smoothness = 0.3
+shader_parameter/i_lod0_distance = 50.0
+shader_parameter/i_texture_foam_noise = ExtResource("4_ecwwl")
+shader_parameter/i_valid_flowmap = false
+shader_parameter/i_uv2_sides = 0
+
+[sub_resource type="Resource" id="Resource_h1wq0"]
+script = ExtResource("8_iqepy")
+mode = 0
+textures = [[ExtResource("9_iqepy")], [ExtResource("10_h1wq0")]]
+
+[node name="Menu" type="CanvasLayer"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.99986744, 0.0078984685, -0.01423925, 0, 0.87447584, 0.48506913, 0.016283182, 0.48500478, -0.8743599, 0, 1.5165095, 1.3309152)
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="WaterSystem" type="Node3D" parent="."]
+script = ExtResource("1_ytr4m")
+system_map = null
+system_bake_resolution = 2
+system_group_name = "waterways_system"
+minimum_water_level = 0.0
+wet_group_name = "waterways_wet"
+surface_index = -1
+material_override = false
+_system_aabb = AABB(0, 0, 0, 0, 0, 0)
+metadata/_custom_type_script = "uid://b4063sjlbmpya"
+
+[node name="River" type="Node3D" parent="WaterSystem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.276406, 0)
+script = ExtResource("1_4hy44")
+shape_step_length_divs = 1
+shape_step_width_divs = 1
+shape_smoothness = 0.5
+mat_shader_type = 0
+mat_custom_shader = null
+mat_normal_scale = -2.1749993433125
+mat_normal_bump_texture = ExtResource("2_ytr4m")
+mat_uv_scale = Vector3(1, 1, 1)
+mat_roughness = 0.2
+mat_edge_fade = 0.25
+mat_albedo_color = Projection(0, 0.8, 1, 0, 0.15, 0.2, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+mat_albedo_depth = 10.0
+mat_albedo_depth_curve = 0.25
+mat_transparency_clarity = 10.0
+mat_transparency_depth_curve = 0.25
+mat_transparency_refraction = 0.05
+mat_flow_speed = 1.0
+mat_flow_base = 0.0
+mat_flow_steepness = 2.0
+mat_flow_distance = 1.0
+mat_flow_pressure = 1.0
+mat_flow_max = 4.0
+mat_foam_color = Color(0.9, 0.9, 0.9, 1)
+mat_foam_amount = 2.0
+mat_foam_steepness = 2.0
+mat_foam_smoothness = 0.3
+lod_lod0_distance = 50.0
+baking_resolution = 2
+baking_raycast_distance = 10.0
+baking_raycast_layers = 1
+baking_dilate = 0.6
+baking_flowmap_blur = 0.04
+baking_foam_cutoff = 0.9
+baking_foam_offset = 0.1
+baking_foam_blur = 0.02
+curve = SubResource("Curve3D_l48gv")
+widths = Array[float]([1.0, 1.0, 1.0, 0.9326718563586474, 0.8653437127172947, 0.9326718563586474, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+valid_flowmap = false
+flow_foam_noise = null
+dist_pressure = null
+_material = SubResource("ShaderMaterial_ecwwl")
+_selected_shader = 0
+_uv2_sides = 0
+metadata/_custom_type_script = "uid://d2gy7yi1iq0ga"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.32418162, 0.94599485, 0, -0.94599485, 0.32418162, 0, 4.080499, 8.047552)
+
+[node name="HTerrain" type="Node3D" parent="."]
+script = ExtResource("6_kk3ma")
+centered = true
+_terrain_data = ExtResource("7_nrnbx")
+chunk_size = 32
+collision_enabled = true
+collision_layer = 1
+collision_mask = 1
+physics_material = null
+shader_type = "Classic4Lite"
+custom_shader = null
+custom_globalmap_shader = null
+texture_set = SubResource("Resource_h1wq0")
+render_layers = 1
+cast_shadow = 1
+shader_params/u_ground_uv_scale = 20
+shader_params/u_depth_blending = true
+shader_params/u_triplanar = false
+shader_params/u_tile_reduction = Vector4(0, 0, 0, 0)
+shader_params/u_specular = 0.5
+metadata/_custom_type_script = "uid://beaxltrd5xba5"
